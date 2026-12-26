@@ -18,10 +18,10 @@ export const profileData = {
   linkedin: "https://www.linkedin.com/in/md-sonu/",
   instagram: "https://www.instagram.com/danish_farhan07/",
   typingPhrases: [
+    "Software Engineer.",
     "Full-stack web developer.",
     "Clean, fast, shipped.",
     "MERN & Next.js specialist.",
-    "Built to scale.",
   ],
   pillars: [
     {

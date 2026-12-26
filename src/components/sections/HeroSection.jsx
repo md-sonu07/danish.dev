@@ -25,7 +25,7 @@ export default function HeroSection({ onOpenHire }) {
           </h1>
 
           <p className="hero-sub">
-            Building clean, fast, production-ready web apps with{" "}
+            <strong>Software Engineer</strong> &amp; Full-Stack Developer building clean, fast web apps with{" "}
             <strong>React</strong>, <strong>Next.js</strong>,{" "}
             <strong>Node.js</strong>, <strong>MongoDB</strong> &amp; Django.
           </p>

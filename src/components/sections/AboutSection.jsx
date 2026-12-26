@@ -37,7 +37,7 @@ export default function AboutSection() {
         <div ref={rightRef} className={rightClass}>
           <p className="about-bio">
             I&rsquo;m <strong>{profileData.name}</strong> (also known as{" "}
-            <strong>{profileData.alternateName}</strong>), a BCA student and full-stack developer from Araria, Bihar. I build clean, reliable web applications end to end &mdash; from responsive React &amp; Next.js interfaces to secure Node.js / Django APIs and VPS deployments.
+            <strong>{profileData.alternateName}</strong>), a <strong>Software Engineer</strong>, full-stack developer, and BCA student from Araria, Bihar. I build clean, reliable web applications end to end &mdash; from responsive React &amp; Next.js interfaces to secure Node.js / Django APIs and VPS deployments.
           </p>
 
           <div className="journey-list">
