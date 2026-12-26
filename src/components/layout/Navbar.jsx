@@ -1,93 +1,120 @@
-import { useState } from "react";
-import { createPortal } from "react-dom";
-import NavLogo from "../common/NavLogo";
-import { MdMenu, MdClose, MdHome, MdPerson, MdStar, MdWork, MdEmail } from "react-icons/md";
+import { useEffect, useState } from "react";
+import { profileData } from "../../data/portfolioData";
+import BrandMark from "../common/BrandMark";
 
-const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const NAV_ITEMS = [
+  { href: "#projects", label: "Projects" },
+  { href: "#toolkit", label: "Toolkit" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
 
-  const navLinks = [
-    { label: "Home", href: "#home", icon: <MdHome className="text-xl" /> },
-    { label: "About", href: "#about", icon: <MdPerson className="text-xl" /> },
-    { label: "Skills", href: "#skills", icon: <MdStar className="text-xl" /> },
-    { label: "Projects", href: "#projects", icon: <MdWork className="text-xl" /> },
-    { label: "Contact", href: "#contact", icon: <MdEmail className="text-xl" /> },
-  ];
+export default function Navbar({ onOpenHire, onOpenMobileMenu }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("");
 
-  const handleLinkClick = () => setIsMenuOpen(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const sections = NAV_ITEMS.map((item) => document.querySelector(item.href)).filter(Boolean);
+    if (!("IntersectionObserver" in window) || !sections.length) {
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId("#" + entry.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
-    <nav className="sticky top-0 z-50 w-full glass-nav px-6 md:px-10 py-4">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <NavLogo />
-        <div className="hidden md:flex flex-1 justify-end gap-10">
-          {navLinks.map((link) => (
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+      <div className="container nav-inner">
+        <a href="#top" className="brand" aria-label={`${profileData.name} home`}>
+          <BrandMark size={20} variant="nav" />
+          <span>
+            {profileData.brandName}
+            <span className="brand-ext">{profileData.brandExt}</span>
+          </span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-bold hover:text-primary text-gray-700 dark:text-gray-300 transition-colors"
+              key={item.href}
+              href={item.href}
+              aria-current={activeId === item.href ? "true" : undefined}
             >
-              {link.label}
+              {item.label}
             </a>
           ))}
-        </div>
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="md:hidden p-2 cursor-pointer rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
-            aria-label="Open menu"
+        </nav>
+
+        <div className="nav-right">
+          <a
+            href={profileData.github}
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="nav-gh"
+            aria-label="GitHub profile"
           >
-            <MdMenu className="text-2xl" />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            className="btn btn-amber btn-sm nav-hire"
+            onClick={onOpenHire}
+          >
+            <span>Hire me</span>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            className="mobile-btn"
+            aria-label="Open menu"
+            onClick={onOpenMobileMenu}
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </div>
-
-      {/* Mobile Drawer via Portal */}
-      {typeof document !== "undefined" && createPortal(
-        <>
-          {/* Mobile Drawer Overlay */}
-          <div 
-            className={`md:hidden fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[60] transition-opacity duration-300 ${isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-            onClick={() => setIsMenuOpen(false)}
-          ></div>
-
-          {/* Mobile Drawer Menu */}
-          <div 
-            className={`md:hidden fixed top-0 right-0 h-screen w-64 bg-white dark:bg-slate-900 border-l border-gray-100 dark:border-slate-800 shadow-2xl z-[70] transform transition-transform duration-300 ease-in-out ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}
-          >
-            <div className="flex flex-col h-full">
-              <div className="p-4 flex items-center justify-between border-b border-gray-100 dark:border-slate-800 mb-2">
-                <div onClick={handleLinkClick}>
-                  <NavLogo />
-                </div>
-                <button
-                  onClick={() => setIsMenuOpen(false)}
-                  className="p-2 rounded-md cursor-pointer text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
-                  aria-label="Close menu"
-                >
-                  <MdClose className="text-2xl" />
-                </button>
-              </div>
-              <div className="flex flex-col gap-2 px-4 py-2">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={handleLinkClick}
-                    className="px-4 py-3 rounded-md text-base font-bold text-gray-700 dark:text-gray-300 hover:text-primary hover:bg-gray-50 dark:hover:bg-slate-800/60 transition-colors flex items-center gap-3"
-                  >
-                    {link.icon}
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </>,
-        document.body
-      )}
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

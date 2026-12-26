@@ -1,37 +1,94 @@
-import HeroSection from '../components/sections/home/HeroSection'
-import ProfileSection from '../components/sections/about/ProfileSection'
-import CurrentFocusSection from '../components/sections/about/CurrentFocusSection'
-import SkillSection from '../components/sections/home/SkillSection'
-import EducationSection from '../components/sections/home/EducationSection'
-import ProjectsSection from '../components/sections/project/ProjectsSection'
-import ContactSection from '../components/sections/contact/ContactSection'
-import ScrollToTop from '../components/common/ScrollToTop'
+import { useCallback, useEffect, useRef, useState } from "react";
+import { profileData } from "../data/portfolioData";
+import { useThemeController } from "../hooks/useThemeController";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
+import HeroSection from "../components/sections/HeroSection";
+import ProjectsSection from "../components/sections/ProjectsSection";
+import ToolkitSection from "../components/sections/ToolkitSection";
+import AboutSection from "../components/sections/AboutSection";
+import ProjectModal from "../components/modals/ProjectModal";
+import HireModal from "../components/modals/HireModal";
+import MobileMenuModal from "../components/modals/MobileMenuModal";
+import ThemeController from "../components/common/ThemeController";
+import ScrollProgress from "../components/common/ScrollProgress";
+import Toast from "../components/common/Toast";
 
-const Home = () => {
+export default function Home() {
+  const { ui, setUi, colors, resetTheme } = useThemeController();
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [hireOpen, setHireOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [toastMsg, setToastMsg] = useState("");
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.classList.add("js-motion");
+    return () => clearTimeout(toastTimerRef.current);
+  }, []);
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(""), 2400);
+  }, []);
+
+  const copyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(profileData.email);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = profileData.email;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+    showToast(`Copied ${profileData.email}`);
+  }, [showToast]);
+
   return (
-    <main className="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 pb-20">
-      <section id="home">
-        <HeroSection />
-      </section>
-      <section id="about">
-        <ProfileSection />
-        <CurrentFocusSection />
-      </section>
-      <section id="skills">
-        <SkillSection />
-      </section>
-      <section id="education">
-        <EducationSection />
-      </section>
-      <section id="projects">
-        <ProjectsSection />
-      </section>
-      <section id="contact">
-        <ContactSection />
-      </section>
-      <ScrollToTop />
-    </main>
-  )
-}
+    <div id="top">
+      <a href="#main-content" className="skip-link visually-hidden">
+        Skip to main content
+      </a>
+      <div className="matte-grain" aria-hidden="true" />
+      <ScrollProgress />
 
-export default Home
+      <Navbar
+        onOpenHire={() => setHireOpen(true)}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+      />
+
+      <main id="main-content">
+        <HeroSection onOpenHire={() => setHireOpen(true)} />
+        <ProjectsSection onSelectProject={setSelectedProject} />
+        <ToolkitSection />
+        <AboutSection />
+      </main>
+
+      <Footer onOpenHire={() => setHireOpen(true)} onCopyEmail={copyEmail} />
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+      <HireModal
+        isOpen={hireOpen}
+        onClose={() => setHireOpen(false)}
+        onCopyEmail={copyEmail}
+      />
+      <MobileMenuModal
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        onOpenHire={() => setHireOpen(true)}
+      />
+
+      <ThemeController ui={ui} setUi={setUi} colors={colors} onReset={resetTheme} />
+      <Toast message={toastMsg} />
+    </div>
+  );
+}
