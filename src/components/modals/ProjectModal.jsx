@@ -36,18 +36,20 @@ export default function ProjectModal({ project, onClose, onCopyLink }) {
             </form>
           </div>
 
-          <div className="dlg-media">
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={project.imageAlt || `${project.title} screenshot`}
-                width="1200"
-                height="632"
-                decoding="async"
-              />
-            ) : (
-              <ProjectMockup kind={project.mockup} />
-            )}
+          <div className={`dlg-media p-stage ${project.stage}`}>
+            <div className="p-shot">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt || `${project.title} screenshot`}
+                  width="1200"
+                  height="632"
+                  decoding="async"
+                />
+              ) : (
+                <ProjectMockup kind={project.mockup} />
+              )}
+            </div>
           </div>
 
           <div className="dlg-body">
@@ -71,14 +73,16 @@ export default function ProjectModal({ project, onClose, onCopyLink }) {
                   Visit live site
                 </a>
               )}
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline btn-sm"
-              >
-                View source
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm"
+                >
+                  View source
+                </a>
+              )}
               {onCopyLink && (
                 <button
                   type="button"

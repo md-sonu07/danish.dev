@@ -1715,7 +1715,7 @@ dialog.doc-dialog {
 /* Clean single pastel showcase stage — screenshot rises cleanly from bottom */
 .p-stage {
   padding: 18px 18px 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 8.6;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -3145,10 +3145,19 @@ dialog.modal[open]:where(:not([data-closing]))::backdrop {
 }
 
 .dlg-media {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 8.6;
+  padding: 18px 18px 0;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: #EFECE4;
+}
+
+@media (max-width: 480px) {
+  .dlg-media {
+    padding: 14px 14px 0;
+  }
 }
 
 .dlg-media img {
@@ -4384,5 +4393,184 @@ html[data-ui-mode="dark"] .try-hint {
 
   .matte-grain {
     display: none;
+  }
+}
+
+
+/* =====================================================================
+       All Projects Archive Page (#projects/all)
+       ===================================================================== */
+.all-projects-page {
+  padding-top: clamp(5.8rem, 9vw, 7.6rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+  min-height: 85vh;
+}
+
+.all-projects-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.8rem;
+}
+
+.all-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.16s ease;
+}
+
+.all-back-btn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.all-projects-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.all-projects-hero {
+  margin-bottom: 2rem;
+}
+
+.all-projects-lead {
+  margin-top: 0.75rem;
+  max-width: 62ch;
+  font-size: 0.98rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.all-projects-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  padding: 0.9rem 0 1.8rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2.5rem;
+}
+
+.all-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 240px;
+  flex: 0 1 300px;
+}
+
+.all-search-wrap svg {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.all-search-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.9rem 0.45rem 2.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.all-search-input:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.all-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3.4rem;
+}
+
+.all-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.45rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.all-group-title {
+  margin-top: 0.2rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.all-group-desc {
+  max-width: 48ch;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.all-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+html[data-ui-mode="dark"] .all-back-btn,
+html[data-ui-mode="dark"] .all-projects-stats,
+html[data-ui-mode="dark"] .all-search-input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F3EFE6;
+}
+
+html[data-ui-mode="dark"] .all-back-btn:hover {
+  background: #F3EFE6;
+  color: #0E102B;
+}
+
+@media (max-width: 640px) {
+  .all-projects-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .all-search-wrap {
+    width: 100%;
+    flex: none;
   }
 }
