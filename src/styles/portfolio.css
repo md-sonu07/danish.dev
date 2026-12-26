@@ -1755,6 +1755,11 @@
       .try-hint-text { font-size: 1.3rem; }
       .try-hint-arrow { width: 42px; height: 28px; }
     }
+    @media (max-width: 380px) {
+      .try-hint { right: calc(100% + 4px); bottom: 18px; }
+      .try-hint-text { font-size: 1.15rem; margin-top: -6px; }
+      .try-hint-arrow { width: 34px; height: 22px; }
+    }
     .ui-ctrl-toggle {
       display: inline-flex; align-items: center; gap: 0.45rem;
       min-height: 38px; padding: 0.45rem 0.92rem;

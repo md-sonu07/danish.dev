@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { profileData } from "../../data/portfolioData";
 import { useDialogController } from "../../hooks/useDialog";
 
@@ -8,12 +9,24 @@ export default function HireModal({ isOpen, onClose, onCopyEmail }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
   const [status, setStatus] = useState({ text: "", isError: false });
 
   useDialogController(dialogRef, isOpen, onClose);
 
-  const handleSubmit = (e) => {
+  const openMailtoFallback = (cleanName, cleanEmail, cleanMsg, reasonText) => {
+    setStatus({ text: reasonText, isError: false });
+    const subject = encodeURIComponent(`${selectedTopic} inquiry from ${cleanName}`);
+    const body = encodeURIComponent(
+      `Hi Danish,\n\nTopic: ${selectedTopic}\n\n${cleanMsg}\n\nBest,\n${cleanName} (${cleanEmail})`
+    );
+    window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return;
+
     const cleanName = name.trim();
     const cleanEmail = email.trim();
     const cleanMsg = message.trim();
@@ -27,12 +40,44 @@ export default function HireModal({ isOpen, onClose, onCopyEmail }) {
       return;
     }
 
-    setStatus({ text: "Opening your email client…", isError: false });
-    const subject = encodeURIComponent(`${selectedTopic} inquiry from ${cleanName}`);
-    const body = encodeURIComponent(
-      `Hi Danish,\n\nTopic: ${selectedTopic}\n\n${cleanMsg}\n\nBest,\n${cleanName} (${cleanEmail})`
-    );
-    window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      openMailtoFallback(cleanName, cleanEmail, cleanMsg, "Opening your email client…");
+      return;
+    }
+
+    setSending(true);
+    setStatus({ text: "Sending your message…", isError: false });
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: cleanName,
+          from_email: cleanEmail,
+          subject: `${selectedTopic} inquiry from ${cleanName}`,
+          message: cleanMsg,
+        },
+        publicKey
+      );
+      setName("");
+      setEmail("");
+      setMessage("");
+      setStatus({ text: "Message sent! I'll get back to you soon.", isError: false });
+    } catch {
+      openMailtoFallback(
+        cleanName,
+        cleanEmail,
+        cleanMsg,
+        "Couldn't send directly — opening your email client instead…"
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -166,8 +211,8 @@ export default function HireModal({ isOpen, onClose, onCopyEmail }) {
           </p>
 
           <div className="hire-submit-row">
-            <button type="submit" className="btn btn-amber">
-              <span>Open email draft</span>
+            <button type="submit" className="btn btn-amber" disabled={sending}>
+              <span>{sending ? "Sending…" : "Send message"}</span>
               <svg
                 width="14"
                 height="14"
