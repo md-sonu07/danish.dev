@@ -1,26 +1,28 @@
 import { useMemo, useState } from "react";
-import { projectsData } from "../../data/portfolioData";
+import { projectCategories, projectsData } from "../../data/portfolioData";
 import { useReveal } from "../../hooks/useReveal";
-import ProjectMockup from "../common/ProjectMockup";
+import ProjectCard from "../common/ProjectCard";
 
-const INITIAL_COUNT = 3;
+const INITIAL_COUNT = 6;
 
-export default function ProjectsSection({ onSelectProject }) {
+export default function ProjectsSection({ onSelectProject, onViewAll }) {
   const categories = useMemo(
-    () => ["All", ...new Set(projectsData.map((p) => p.category))],
+    () => ["All", ...projectCategories.map((c) => c.id)],
     []
   );
   const [activeCat, setActiveCat] = useState("All");
-  const [showAll, setShowAll] = useState(false);
   const [headRef, headClass] = useReveal();
 
-  const filtered = useMemo(
-    () => (activeCat === "All" ? projectsData : projectsData.filter((p) => p.category === activeCat)),
-    [activeCat]
-  );
+  const filtered = useMemo(() => {
+    if (activeCat === "All") {
+      const featured = projectsData.filter((p) => p.featured);
+      return featured.length >= INITIAL_COUNT ? featured : projectsData;
+    }
+    return projectsData.filter((p) => p.category === activeCat);
+  }, [activeCat]);
 
-  const visible = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
-  const remaining = filtered.length - visible.length;
+  const visible = filtered.slice(0, INITIAL_COUNT);
+  const totalCount = projectsData.length;
 
   return (
     <section id="projects" className="section">
@@ -40,10 +42,7 @@ export default function ProjectsSection({ onSelectProject }) {
                 type="button"
                 className="filter-btn"
                 aria-pressed={cat === activeCat}
-                onClick={() => {
-                  setActiveCat(cat);
-                  setShowAll(false);
-                }}
+                onClick={() => setActiveCat(cat)}
               >
                 {cat}
               </button>
@@ -53,93 +52,42 @@ export default function ProjectsSection({ onSelectProject }) {
 
         <div className="projects-grid">
           {visible.map((project) => (
-            <article className="p-card" key={project.id}>
-              <div className={`p-stage ${project.stage}`}>
-                <div className="p-shot">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt || `${project.title} screenshot`}
-                      width="1200"
-                      height="632"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <ProjectMockup kind={project.mockup} />
-                  )}
-                </div>
-              </div>
-
-              <div className="p-body">
-                <div className="p-top">
-                  <h3 className="p-title">{project.title}</h3>
-                  <span className={project.demoUrl ? "p-status is-live" : "p-status"}>
-                    {project.demoUrl ? "● Live" : project.category}
-                  </span>
-                </div>
-                <p className="p-desc">{project.summary}</p>
-                <p className="p-stack">{project.stack.join(" · ")}</p>
-
-                <div className="p-foot">
-                  <div className="p-links">
-                    {project.demoUrl && (
-                      <a
-                        href={project.demoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-link"
-                      >
-                        Live site ↗
-                      </a>
-                    )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-link muted"
-                    >
-                      GitHub
-                    </a>
-                  </div>
-                  <a
-                    href={`#project/${project.id}`}
-                    className="p-link muted"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectProject(project);
-                    }}
-                  >
-                    Details
-                  </a>
-                </div>
-              </div>
-            </article>
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onSelectProject={onSelectProject}
+            />
           ))}
         </div>
 
-        {filtered.length > INITIAL_COUNT && (
-          <div className="more-wrap">
-            <button
-              type="button"
-              className="more-btn"
-              aria-expanded={showAll}
-              onClick={() => setShowAll((prev) => !prev)}
+        <div className="more-wrap">
+          <a
+            href={activeCat === "All" ? "/projects/all" : `/projects/all/${encodeURIComponent(activeCat)}`}
+            className="more-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onViewAll(activeCat);
+            }}
+          >
+            <span>
+              {activeCat === "All"
+                ? `View all projects (${totalCount})`
+                : `View all ${activeCat} projects`}
+            </span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <span>{showAll ? "Show less" : `See more projects (+${remaining})`}</span>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
-          </div>
-        )}
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
   );
