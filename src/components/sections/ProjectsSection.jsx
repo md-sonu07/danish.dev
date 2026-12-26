@@ -60,6 +60,8 @@ export default function ProjectsSection({ onSelectProject }) {
                     <img
                       src={project.image}
                       alt={project.imageAlt || `${project.title} screenshot`}
+                      width="1200"
+                      height="632"
                       loading="lazy"
                       decoding="async"
                     />

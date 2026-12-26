@@ -1,4 +1,4 @@
-import aboutImg from "../../assets/image.png";
+import aboutImg from "../../assets/image.webp";
 import { profileData } from "../../data/portfolioData";
 import { useReveal } from "../../hooks/useReveal";
 
@@ -18,6 +18,8 @@ export default function AboutSection() {
             <img
               src={aboutImg}
               alt={`${profileData.name} (${profileData.alternateName}) smiling portrait`}
+              width="800"
+              height="800"
               loading="lazy"
               decoding="async"
             />

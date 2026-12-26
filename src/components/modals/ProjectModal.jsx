@@ -41,6 +41,8 @@ export default function ProjectModal({ project, onClose }) {
               <img
                 src={project.image}
                 alt={project.imageAlt || `${project.title} screenshot`}
+                width="1200"
+                height="632"
                 decoding="async"
               />
             ) : (
