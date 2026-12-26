@@ -9,7 +9,12 @@ const NAV_ITEMS = [
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Navbar({ onOpenHire, onOpenMobileMenu }) {
+export default function Navbar({
+  onOpenHire,
+  onOpenMobileMenu,
+  onNavigateHome,
+  forceSolid = false,
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("");
 
@@ -40,9 +45,19 @@ export default function Navbar({ onOpenHire, onOpenMobileMenu }) {
   }, []);
 
   return (
-    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
+    <header className={scrolled || forceSolid ? "site-header is-scrolled" : "site-header"}>
       <div className="container nav-inner">
-        <a href="#top" className="brand" aria-label={`${profileData.name} home`}>
+        <a
+          href={forceSolid ? "/" : "#top"}
+          className="brand"
+          aria-label={`${profileData.name} home`}
+          onClick={(e) => {
+            if (forceSolid && onNavigateHome) {
+              e.preventDefault();
+              onNavigateHome("#top");
+            }
+          }}
+        >
           <BrandMark size={20} variant="nav" />
           <span>
             {profileData.brandName}
@@ -54,8 +69,14 @@ export default function Navbar({ onOpenHire, onOpenMobileMenu }) {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={forceSolid ? `/${item.href}` : item.href}
               aria-current={activeId === item.href ? "true" : undefined}
+              onClick={(e) => {
+                if (forceSolid && onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome(item.href);
+                }
+              }}
             >
               {item.label}
             </a>
