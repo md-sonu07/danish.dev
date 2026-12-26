@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { profileData } from "../data/portfolioData";
+import { profileData, projectsData } from "../data/portfolioData";
 import { useThemeController } from "../hooks/useThemeController";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
@@ -14,18 +14,49 @@ import ThemeController from "../components/common/ThemeController";
 import ScrollProgress from "../components/common/ScrollProgress";
 import Toast from "../components/common/Toast";
 
+function getProjectFromHash() {
+  const match = window.location.hash.match(/^#project\/([a-z0-9-]+)$/i);
+  if (!match) return null;
+  return projectsData.find((p) => p.id === match[1]) || null;
+}
+
 export default function Home() {
   const { ui, setUi, colors, resetTheme } = useThemeController();
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(() => getProjectFromHash());
   const [hireOpen, setHireOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
   const toastTimerRef = useRef(null);
+  const baseTitleRef = useRef(document.title);
 
   useEffect(() => {
     document.documentElement.classList.add("js-motion");
-    return () => clearTimeout(toastTimerRef.current);
+    const onHashChange = () => setSelectedProject(getProjectFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      clearTimeout(toastTimerRef.current);
+      window.removeEventListener("hashchange", onHashChange);
+    };
   }, []);
+
+  useEffect(() => {
+    if (selectedProject) {
+      document.title = `${selectedProject.title} — ${profileData.name} (${profileData.alternateName})`;
+      const targetHash = `#project/${selectedProject.id}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, "", targetHash);
+      }
+    } else {
+      document.title = baseTitleRef.current;
+      if (window.location.hash.startsWith("#project/")) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search
+        );
+      }
+    }
+  }, [selectedProject]);
 
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
@@ -33,22 +64,37 @@ export default function Home() {
     toastTimerRef.current = setTimeout(() => setToastMsg(""), 2400);
   }, []);
 
-  const copyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(profileData.email);
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = profileData.email;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-    }
-    showToast(`Copied ${profileData.email}`);
-  }, [showToast]);
+  const copyText = useCallback(
+    async (value, label) => {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      showToast(label);
+    },
+    [showToast]
+  );
+
+  const copyEmail = useCallback(() => {
+    copyText(profileData.email, `Copied ${profileData.email}`);
+  }, [copyText]);
+
+  const copyProjectLink = useCallback(
+    (project) => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#project/${project.id}`;
+      copyText(shareUrl, `Copied link to ${project.title}`);
+    },
+    [copyText]
+  );
 
   return (
     <div id="top">
@@ -75,6 +121,7 @@ export default function Home() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onCopyLink={copyProjectLink}
       />
       <HireModal
         isOpen={hireOpen}

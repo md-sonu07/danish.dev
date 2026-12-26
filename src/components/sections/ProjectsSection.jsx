@@ -102,13 +102,16 @@ export default function ProjectsSection({ onSelectProject }) {
                       GitHub
                     </a>
                   </div>
-                  <button
-                    type="button"
+                  <a
+                    href={`#project/${project.id}`}
                     className="p-link muted"
-                    onClick={() => onSelectProject(project)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectProject(project);
+                    }}
                   >
                     Details
-                  </button>
+                  </a>
                 </div>
               </div>
             </article>

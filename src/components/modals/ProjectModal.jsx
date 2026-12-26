@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { useDialogController } from "../../hooks/useDialog";
 import ProjectMockup from "../common/ProjectMockup";
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose, onCopyLink }) {
   const dialogRef = useRef(null);
   useDialogController(dialogRef, Boolean(project), onClose);
 
@@ -79,6 +79,15 @@ export default function ProjectModal({ project, onClose }) {
               >
                 View source
               </a>
+              {onCopyLink && (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => onCopyLink(project)}
+                >
+                  Copy link
+                </button>
+              )}
             </div>
           </div>
         </div>
