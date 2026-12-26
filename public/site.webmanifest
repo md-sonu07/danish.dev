@@ -1,0 +1,22 @@
+{
+  "name": "Danish.dev — Md Sonu (Danish Farhan)",
+  "short_name": "Danish.dev",
+  "description": "Portfolio of Md Sonu (Danish Farhan) — Full-Stack MERN, Next.js & Django Developer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1E2452",
+  "theme_color": "#1E2452",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/title_img.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

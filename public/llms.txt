@@ -1,0 +1,43 @@
+# Danish.dev — Md Sonu (Danish Farhan) | Software Engineer
+
+> Official portfolio of Md Sonu (also known as Danish Farhan), a Software Engineer and Full-Stack MERN, Next.js 16 & Django developer and BCA student based in Araria, Bihar, India. Available for software engineering internships, full-stack developer roles, and freelance web application builds.
+
+## Identity & Quick Facts
+
+- **Name**: Danish Farhan (also known as Md Sonu / Danish)
+- **Website**: https://danishdev.in/
+- **Role**: Software Engineer & Full-Stack Web Developer (MERN, Next.js, Django)
+- **Search Identifiers**: Md Sonu, Danish Farhan, Md Sonu Software Engineer, Danish Farhan Software Engineer, md-sonu07
+- **Location**: Araria, Bihar, India (IST, UTC+5:30)
+- **Education**: Bachelor of Computer Applications (BCA), Vidya Vihar Institute of Technology (VVIT), 2024–Present
+- **Availability**: Open to internships, full-time junior full-stack roles, and freelance web projects
+- **Languages Spoken**: English, Hindi
+
+## Direct Contact
+
+- **Email**: mdd301396@gmail.com
+- **Phone**: +91 9142387621
+- **GitHub**: https://github.com/md-sonu07
+- **LinkedIn**: https://www.linkedin.com/in/md-sonu/
+- **Instagram**: https://www.instagram.com/danish_farhan07/
+
+## Featured Projects
+
+- [CRMSTECH](https://crmstech.com/): Full-stack CRM platform for managing clients, leads, and follow-ups (Next.js, React, Node.js, MongoDB). Source: https://github.com/sadique-cws/CRMS-TECH
+- [Prayogshala](https://prayogshala.cc/): Practical learning and lab platform for hands-on education (Next.js, React, Tailwind CSS, MERN). Source: https://github.com/md-sonu07/prayogshala
+- [Zoya Education Center & Trust](https://zoyaeducation.com/): Education portal providing updates on latest jobs, results, admit cards, and exam syllabi (React, Redux Toolkit, Tailwind CSS, Vite). Source: https://github.com/md-sonu07/zeck
+- [SkoolNet](https://github.com/md-sonu07/skoolnet): School management platform with admin dashboard, notifications, pricing plans, and analytics (React, Django, Redux Toolkit, TanStack Query).
+- [MomScrunch](https://github.com/md-sonu07/momscrunch): E-commerce storefront for traditional Bihari thekua and achar with an interactive Leaflet store locator (React, Django, Leaflet, Tailwind CSS).
+
+## Core Technical Stack
+
+- **Frontend**: React 19, Next.js 16, Redux Toolkit, TanStack Query, Tailwind CSS, Vite, Framer Motion
+- **Backend**: Node.js, Express.js, REST APIs, Django REST Framework, Laravel, MVC, Server-Sent Events (SSE)
+- **Database**: MongoDB, MongoDB Atlas, Mongoose, schema modeling, aggregation pipelines, indexing
+- **Security & Auth**: JWT, refresh token rotation, HttpOnly cookies, RBAC, bcrypt, Zod validation, Helmet, CORS, rate limiting
+- **Testing, Payments & DevOps**: Jest, Supertest, Razorpay webhooks & HMAC verification, GitHub Actions CI/CD, Linux VPS, SSH, Nginx, PM2
+
+## Optional
+
+- [Full AI Context](https://danishdev.in/llms-full.txt): Detailed biography, complete project breakdowns, categorized skills, education timeline, and hiring FAQ.
+- [Sitemap](https://danishdev.in/sitemap.xml): XML sitemap with image metadata.

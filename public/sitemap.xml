@@ -3,18 +3,33 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://danishdev.in/</loc>
-    <lastmod>2026-09-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://danishdev.in/portfolio_img.jpeg</image:loc>
-      <image:title>Danish Farhan - Full-Stack Developer</image:title>
-      <image:caption>Danish Farhan Portfolio Profile Picture</image:caption>
+      <image:title>Md Sonu (Danish Farhan) — Full-Stack Developer</image:title>
+      <image:caption>Portrait of Md Sonu (Danish Farhan), Full-Stack MERN &amp; Next.js Developer</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://danishdev.in/og_img.png</image:loc>
-      <image:title>Danish.dev Cover Preview</image:title>
-      <image:caption>Danish.dev Portfolio Preview Banner</image:caption>
+      <image:title>Danish.dev Portfolio Banner</image:title>
+      <image:caption>Open Graph preview banner for danishdev.in</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/crmstech.png</image:loc>
+      <image:title>CRMSTECH — Full-Stack CRM Platform</image:title>
+      <image:caption>CRMSTECH web application interface built with Next.js, React, Node.js, and MongoDB</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/prayogshala.png</image:loc>
+      <image:title>Prayogshala — Practical Learning Platform</image:title>
+      <image:caption>Prayogshala educational lab platform screenshot</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/zect.png</image:loc>
+      <image:title>Zoya Education Center &amp; Trust Portal</image:title>
+      <image:caption>Zoya Education Center &amp; Trust jobs, results, and admit cards portal screenshot</image:caption>
     </image:image>
   </url>
 </urlset>

@@ -1,0 +1,4 @@
+Contact: mailto:mdd301396@gmail.com
+Preferred-Languages: en, hi
+Canonical: https://danishdev.in/.well-known/security.txt
+Expires: 2027-12-26T00:00:00.000Z

@@ -1,0 +1,14 @@
+/* TEAM */
+Developer: Danish Farhan (Md Sonu)
+Site: https://danishdev.in/
+Contact: mdd301396@gmail.com
+GitHub: https://github.com/md-sonu07
+LinkedIn: https://www.linkedin.com/in/md-sonu/
+Instagram: https://www.instagram.com/danish_farhan07/
+Location: Araria, Bihar, India
+
+/* SITE */
+Last update: 2026-12-26
+Standards: HTML5, CSS3, ES2024, JSON-LD, llms.txt
+Stack: React 19, Vite, Custom Matte Editorial Design System
+Language: English / Hindi
