@@ -114,6 +114,48 @@ export const profileData = {
     { id: "Full-Stack Role", label: "Full-Stack Role" },
     { id: "Freelance Project", label: "Freelance" },
   ],
+  documents: [
+    {
+      id: "resume",
+      shortLabel: "Resume",
+      title: "Resume",
+      subtitle: "Recruiter-ready snapshot",
+      pages: 1,
+      pageLabel: "1 page",
+      size: "94 KB",
+      format: "PDF",
+      summary:
+        "Concise one-page overview built for fast screening — experience, core stack, key live builds, and education.",
+      highlights: [
+        "CRMS TECH full-stack role",
+        "5 featured production & AI builds",
+        "React, Next.js, Node, Django & MongoDB",
+        "BCA · VVIT (2024–2027)",
+      ],
+      href: "/docs/Md_Sonu_Resume.pdf",
+      filename: "Md_Sonu_Resume.pdf",
+    },
+    {
+      id: "cv",
+      shortLabel: "Full CV",
+      title: "Curriculum Vitae",
+      subtitle: "Complete technical dossier",
+      pages: 3,
+      pageLabel: "3 pages",
+      size: "115 KB",
+      format: "PDF",
+      summary:
+        "Detailed three-page archive covering all shipped apps, AI/map integrations, VPS deployment workflows, and academics.",
+      highlights: [
+        "7 main + 4 additional projects (11 total)",
+        "AI, Gemini, PyTorch & MapLibre builds",
+        "Linux VPS, Nginx, Gunicorn & PM2",
+        "Full CRMS TECH scope & education",
+      ],
+      href: "/docs/Md_Sonu_CV.pdf",
+      filename: "Md_Sonu_CV.pdf",
+    },
+  ],
 };
 
 export const projectsData = [

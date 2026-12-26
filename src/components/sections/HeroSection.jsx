@@ -1,7 +1,8 @@
 import { profileData } from "../../data/portfolioData";
 import { useTypingEffect } from "../../hooks/useTypingEffect";
+import ResumeSection from "./ResumeSection";
 
-export default function HeroSection({ onOpenHire }) {
+export default function HeroSection({ onOpenHire, onPreviewDoc }) {
   const typedText = useTypingEffect(profileData.typingPhrases);
 
   return (
@@ -80,98 +81,8 @@ export default function HeroSection({ onOpenHire }) {
         </div>
       </section>
 
-      {/* Overlapping Matte Preview Window */}
-      <div className="container hero-win-slot">
-        <div className="hero-win">
-          <div className="hero-win-inner">
-            <div className="win-bar">
-              <div className="win-dots" aria-hidden="true">
-                <span className="win-dot r" />
-                <span className="win-dot y" />
-                <span className="win-dot g" />
-              </div>
-              <span className="win-url">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="5" y="11" width="14" height="10" rx="2" />
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                </svg>
-                <span>danishdev.in</span>
-              </span>
-              <span aria-hidden="true" />
-            </div>
-
-            <div className="hero-win-body">
-              <aside className="hw-side" aria-label="Developer summary">
-                <div>
-                  <div className="hw-profile">
-                    <div className="hw-avatar">
-                      <img
-                        src={profileData.avatar}
-                        alt={`${profileData.name} (${profileData.alternateName}) portrait`}
-                        width="46"
-                        height="46"
-                        fetchPriority="high"
-                      />
-                    </div>
-                    <div>
-                      <p className="hw-name">{profileData.name}</p>
-                      <p className="hw-role">{profileData.alternateName}</p>
-                    </div>
-                  </div>
-                  <div className="hw-meta" style={{ marginTop: "0.9rem" }}>
-                    <div className="hw-meta-row">
-                      <span>Stack</span>
-                      <strong>{profileData.primaryStack}</strong>
-                    </div>
-                    <div className="hw-meta-row">
-                      <span>Degree</span>
-                      <strong>{profileData.degree}</strong>
-                    </div>
-                    <div className="hw-meta-row">
-                      <span>Base</span>
-                      <strong>{profileData.shortLocation}</strong>
-                    </div>
-                  </div>
-                </div>
-                <span className="hw-status">
-                  <i />
-                  {profileData.heroStatus}
-                </span>
-              </aside>
-
-              <div className="hw-main">
-                <div className="hw-main-head">
-                  <h2>How I build &amp; ship</h2>
-                  <span>End-to-end engineering</span>
-                </div>
-                <div className="hw-pillars">
-                  {profileData.pillars.map((pillar) => (
-                    <div className="hw-pillar" key={pillar.num}>
-                      <span className="hw-pillar-num">{pillar.num}</span>
-                      <strong>{pillar.title}</strong>
-                      <p>{pillar.description}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="hw-strip">
-                  <span>
-                    <strong>Multiple builds shipped:</strong> client, freelance &amp; personal apps
-                  </span>
-                  <span>Araria, Bihar &middot; IST</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Full-width Resume & CV Section (replaces boxed preview window) */}
+      <ResumeSection onPreviewDoc={onPreviewDoc} />
 
       {/* 4-Column Quiet Proof Strip */}
       <div className="container proof-strip">

@@ -10,6 +10,7 @@ import AboutSection from "../components/sections/AboutSection";
 import ProjectModal from "../components/modals/ProjectModal";
 import HireModal from "../components/modals/HireModal";
 import MobileMenuModal from "../components/modals/MobileMenuModal";
+import DocumentModal from "../components/modals/DocumentModal";
 import ThemeController from "../components/common/ThemeController";
 import ScrollProgress from "../components/common/ScrollProgress";
 import Toast from "../components/common/Toast";
@@ -23,6 +24,7 @@ function getProjectFromHash() {
 export default function Home() {
   const { ui, setUi, colors, resetTheme } = useThemeController();
   const [selectedProject, setSelectedProject] = useState(() => getProjectFromHash());
+  const [selectedDoc, setSelectedDoc] = useState(null);
   const [hireOpen, setHireOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
@@ -110,7 +112,10 @@ export default function Home() {
       />
 
       <main id="main-content">
-        <HeroSection onOpenHire={() => setHireOpen(true)} />
+        <HeroSection
+          onOpenHire={() => setHireOpen(true)}
+          onPreviewDoc={setSelectedDoc}
+        />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <ToolkitSection />
         <AboutSection />
@@ -118,6 +123,11 @@ export default function Home() {
 
       <Footer onOpenHire={() => setHireOpen(true)} onCopyEmail={copyEmail} />
 
+      <DocumentModal
+        doc={selectedDoc}
+        onSelectDoc={setSelectedDoc}
+        onClose={() => setSelectedDoc(null)}
+      />
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
