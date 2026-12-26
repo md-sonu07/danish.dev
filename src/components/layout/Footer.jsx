@@ -6,7 +6,7 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
     <footer id="contact" className="matte-navy footer-band">
       <div className="container">
         <div className="hero-icon" aria-hidden="true">
-          <BrandMark size={38} variant="tile" />
+          <BrandMark size={38} variant="nav" />
         </div>
         <h2 className="footer-title">
           Let&rsquo;s work <span className="ital">together.</span>

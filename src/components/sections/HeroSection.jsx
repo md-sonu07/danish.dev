@@ -189,7 +189,7 @@ export default function HeroSection({ onOpenHire }) {
       <div className="ribbon" aria-hidden="true">
         <div className="ribbon-track">
           {[...profileData.ribbonItems, ...profileData.ribbonItems].map((item, idx) => (
-            <span key={`${item}-${idx}`} style={{ display: "inline-flex", alignItems: "center", gap: "1.65rem" }}>
+            <span key={`${item}-${idx}`} className="ribbon-item">
               <span>{item}</span>
               <span className="ribbon-dot">✦</span>
             </span>
