@@ -1,4 +1,4 @@
-import { toolkitData } from "../../data/portfolioData";
+import { toolkitData, toolkitEcosystemData } from "../../data/portfolioData";
 import { useReveal } from "../../hooks/useReveal";
 
 function CategoryIcon({ type }) {
@@ -46,6 +46,12 @@ function CategoryIcon({ type }) {
           <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" />
         </svg>
       );
+    case "ecosystem":
+      return (
+        <svg {...props}>
+          <path d="M12 2l2.4 7.2H22l-6.1 4.4 2.3 7.2L12 16.4 5.8 20.8l2.3-7.2L2 9.2h7.6Z" />
+        </svg>
+      );
     default:
       return (
         <svg {...props}>
@@ -81,6 +87,31 @@ function ToolkitCard({ category }) {
   );
 }
 
+function ToolkitEcosystemBar({ data }) {
+  const [barRef, barClass] = useReveal();
+  return (
+    <article ref={barRef} className={`tk-card tk-wide ${barClass}`}>
+      <div className="tk-card-head">
+        <div className="tk-title-wrap">
+          <div className="tk-ico" aria-hidden="true">
+            <CategoryIcon type={data.icon} />
+          </div>
+          <h3>{data.title}</h3>
+        </div>
+        <span className="tk-num">{data.num}</span>
+      </div>
+      <ul className="tk-chip-list">
+        {data.items.map(([name, role]) => (
+          <li className="tk-chip" key={name}>
+            <strong>{name}</strong>
+            <span>{role}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 export default function ToolkitSection() {
   const [headRef, headClass] = useReveal();
 
@@ -98,6 +129,7 @@ export default function ToolkitSection() {
           {toolkitData.map((category) => (
             <ToolkitCard key={category.num} category={category} />
           ))}
+          <ToolkitEcosystemBar data={toolkitEcosystemData} />
         </div>
       </div>
     </section>
