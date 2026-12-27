@@ -11,10 +11,6 @@ export default function AllProjects({
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    setActiveCat(initialCategory || "All");
-  }, [initialCategory]);
-
-  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
@@ -33,26 +29,21 @@ export default function AllProjects({
 
   const normalizedQuery = query.trim().toLowerCase();
 
-  const matchesQuery = (project) => {
-    if (!normalizedQuery) return true;
-    const haystack = [
-      project.title,
-      project.category,
-      project.summary,
-      ...(project.stack || []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return haystack.includes(normalizedQuery);
-  };
-
-  const filteredList = useMemo(
-    () =>
-      projectsData.filter(
-        (p) => (activeCat === "All" || p.category === activeCat) && matchesQuery(p)
-      ),
-    [activeCat, normalizedQuery]
-  );
+  const filteredList = useMemo(() => {
+    return projectsData.filter((p) => {
+      if (activeCat !== "All" && p.category !== activeCat) return false;
+      if (!normalizedQuery) return true;
+      const haystack = [
+        p.title,
+        p.category,
+        p.summary,
+        ...(p.stack || []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [activeCat, normalizedQuery]);
 
   const handleSelectCat = (cat) => {
     setActiveCat(cat);

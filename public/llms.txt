@@ -1,15 +1,17 @@
 # Danish.dev — Md Sonu (Danish Farhan) | Software Engineer
 
-> Official portfolio of Md Sonu (also known as Danish Farhan), a Software Engineer and Full-Stack MERN, Next.js 16 & Django developer and BCA student based in Araria, Bihar, India. Available for software engineering internships, full-stack developer roles, and freelance web application builds.
+> Official portfolio of Md Sonu (also known as Danish Farhan), a Software Engineer and Full-Stack MERN, Next.js 16, TypeScript, NestJS & Django developer and BCA student based in Araria, Bihar, India. 38 portfolio projects (31 live in production) across 49 GitHub repositories. Available for software engineering internships, full-stack developer roles, and freelance web application builds.
 
 ## Identity & Quick Facts
 
 - **Name**: Danish Farhan (also known as Md Sonu / Danish)
 - **Website**: https://danishdev.in/
-- **Role**: Software Engineer & Full-Stack Web Developer (MERN, Next.js, Django)
+- **All Projects**: https://danishdev.in/projects/all
+- **Role**: Software Engineer & Full-Stack Web Developer (MERN, Next.js, TypeScript, NestJS, Django)
 - **Search Identifiers**: Md Sonu, Danish Farhan, Md Sonu Software Engineer, Danish Farhan Software Engineer, md-sonu07
 - **Location**: Araria, Bihar, India (IST, UTC+5:30)
-- **Education**: Bachelor of Computer Applications (BCA), Vidya Vihar Institute of Technology (VVIT), 2024–Present
+- **Education**: Bachelor of Computer Applications (BCA), Vidya Vihar Institute of Technology (VVIT), 2024–2027
+- **Portfolio Snapshot**: 38 Projects · 31 Live Sites · 49 GitHub Repositories (27 Public, 22 Private)
 - **Availability**: Open to internships, full-time junior full-stack roles, and freelance web projects
 - **Languages Spoken**: English, Hindi
 
@@ -23,19 +25,24 @@
 
 ## Featured Projects
 
-- [CRMSTECH](https://crmstech.com/): Full-stack CRM platform for managing clients, leads, and follow-ups (Next.js, React, Node.js, MongoDB). Source: https://github.com/sadique-cws/CRMS-TECH
-- [Prayogshala](https://prayogshala.cc/): Practical learning and lab platform for hands-on education (Next.js, React, Tailwind CSS, MERN). Source: https://github.com/md-sonu07/prayogshala
-- [Zoya Education Center & Trust](https://zoyaeducation.com/): Education portal providing updates on latest jobs, results, admit cards, and exam syllabi (React, Redux Toolkit, Tailwind CSS, Vite). Source: https://github.com/md-sonu07/zeck
-- [SkoolNet](https://github.com/md-sonu07/skoolnet): School management platform with admin dashboard, notifications, pricing plans, and analytics (React, Django, Redux Toolkit, TanStack Query).
-- [MomScrunch](https://github.com/md-sonu07/momscrunch): E-commerce storefront for traditional Bihari thekua and achar with an interactive Leaflet store locator (React, Django, Leaflet, Tailwind CSS).
+- [CRMSTECH](https://crmstech.com/): Official company platform & ecosystem (7 live sites: crmstech.com, prayogshala.cc, school, studio, view, digitalmitra, jobs). Source: https://github.com/sadique-cws/CRMS-TECH
+- [Prayogshala](https://www.prayogshala.cc/): STEM education, robotics, drones & e-commerce platform (Next.js, React, Redux, Express, MongoDB, Razorpay). Source: https://github.com/md-sonu07/prayogshala
+- [Zoya Education Center & Trust](https://zoyaeducation.com/): Education portal for jobs, results, admit cards, and exam syllabi (React, Vite, Redux, Express, MongoDB, JWT, Zod). Source: https://github.com/md-sonu07/zeck
+- [SkoolNet](https://skoolnet-g481-olive.vercel.app/): Multi-tenant school & coaching ERP (React, Django REST, TanStack Query, JWT). Source: https://github.com/md-sonu07/skoolnet
+- [WasteChakra](https://waste-chakra.vercel.app/): AI circular waste-management platform (React, Django REST, PyTorch, Three.js). Source: https://github.com/md-sonu07/WasteChakra
+- [Kyro](https://github.com/md-sonu07/Kyro): Autonomous desktop AI agent (Electron, FastAPI, TypeScript, Playwright).
+- [QServe](https://qserve.vercel.app/menu): Real-time QR restaurant ordering platform (React, Node.js, Socket.IO, shadcn/ui). Source: https://github.com/md-sonu07/QServe
+- [TaskFlow (NEST-Practice)](https://github.com/md-sonu07/NEST-Practice): Containerized NestJS API & client (NestJS, TypeScript, Docker, Docker Compose, Swagger, Vitest).
+- [MomScrunch](https://momscrunch.vercel.app/): Traditional Bihari food storefront with Leaflet store locator (React, Django, Leaflet). Source: https://github.com/md-sonu07/momscrunch
 
 ## Core Technical Stack
 
-- **Frontend**: React 19, Next.js 16, Redux Toolkit, TanStack Query, Tailwind CSS, Vite, Framer Motion
-- **Backend**: Node.js, Express.js, REST APIs, Django REST Framework, Laravel, MVC, Server-Sent Events (SSE)
-- **Database**: MongoDB, MongoDB Atlas, Mongoose, schema modeling, aggregation pipelines, indexing
-- **Security & Auth**: JWT, refresh token rotation, HttpOnly cookies, RBAC, bcrypt, Zod validation, Helmet, CORS, rate limiting
-- **Testing, Payments & DevOps**: Jest, Supertest, Razorpay webhooks & HMAC verification, GitHub Actions CI/CD, Linux VPS, SSH, Nginx, PM2
+- **Languages**: JavaScript (ES6+), TypeScript, Python, PHP, C, C++, HTML5, CSS3, Bash / Shell
+- **Frontend**: React 19, Next.js 16, Vite, Tailwind CSS v4, Redux Toolkit, TanStack Query, Zustand, shadcn/ui, Radix UI, Inertia.js, Leaflet, Framer Motion, React Native
+- **Backend**: Node.js, Express.js, NestJS, Django REST Framework, FastAPI, Laravel, Socket.IO, SSE, REST APIs, MVC
+- **Databases & Media**: MongoDB, MongoDB Atlas, Mongoose, MySQL, SQLite, Aggregation Pipelines, Indexing, ImageKit
+- **Security & Auth**: JWT, refresh token rotation, HttpOnly cookies, RBAC, bcrypt, Zod validation, Helmet, CORS, rate limiting, Razorpay webhooks
+- **Cloud, DevOps & Testing**: Docker, Docker Compose, AWS (Floci), Linux VPS, SSH, Nginx, PM2, GitHub Actions CI/CD, Vercel, Hostinger, Jest, Supertest, Vitest, Pytest, PHPUnit
 
 ## Optional
 

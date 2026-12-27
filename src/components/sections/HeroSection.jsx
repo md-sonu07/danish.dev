@@ -18,7 +18,7 @@ export default function HeroSection({ onOpenHire, onPreviewDoc }) {
           <h1 className="hero-title">
             Hi, I&rsquo;m {profileData.alternateName}.
             <span className="hero-aka">
-              also known as <strong>Danish</strong>.
+              also known as <strong>Danish Farhan</strong>.
             </span>
             <span className="ital">
               <span>{typedText}</span>
@@ -28,8 +28,8 @@ export default function HeroSection({ onOpenHire, onPreviewDoc }) {
 
           <p className="hero-sub">
             <strong>Software Engineer</strong> &amp; Full-Stack Developer building clean, fast web apps with{" "}
-            <strong>React</strong>, <strong>Next.js</strong>,{" "}
-            <strong>Node.js</strong>, <strong>MongoDB</strong> &amp; Django.
+            <strong>MERN</strong>, <strong>Next.js</strong>,{" "}
+            <strong>NestJS</strong> &amp; <strong>Django</strong>.
           </p>
 
           <div className="hero-actions">

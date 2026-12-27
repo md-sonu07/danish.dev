@@ -25,6 +25,12 @@ function getProjectFromLocation() {
 }
 
 function getAllProjectsStateFromLocation() {
+  if (
+    /^\/projects\/all/i.test(window.location.pathname) &&
+    /^#(resume|projects|toolkit|about|contact|top)$/i.test(window.location.hash)
+  ) {
+    return { open: false, category: "All" };
+  }
   const pathMatch = window.location.pathname.match(/^\/projects\/all(?:\/([^/]+))?\/?$/i);
   const hashMatch = window.location.hash.match(/^#projects\/all(?:\/([^#]+))?$/i);
   const match = pathMatch || hashMatch;
@@ -77,7 +83,6 @@ export default function Home() {
     ) {
       const sectionHash = window.location.hash;
       previousPathRef.current = "/";
-      setAllProjectsState({ open: false, category: "All" });
       window.history.replaceState(null, "", sectionHash === "#top" ? "/" : `/${sectionHash}`);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -228,6 +233,7 @@ export default function Home() {
       <main id="main-content">
         {allProjectsState.open ? (
           <AllProjects
+            key={allProjectsState.category}
             initialCategory={allProjectsState.category}
             onBack={closeAllProjects}
             onSelectProject={openProjectModal}

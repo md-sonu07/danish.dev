@@ -292,12 +292,13 @@ Based in Araria, Bihar, India.
 
 | Area | Technologies |
 | :--- | :--- |
-| **Frontend** | React 19, Next.js 16, Redux Toolkit, TanStack Query, Tailwind CSS, Vite |
-| **Backend & APIs** | Node.js, Express.js, Django REST, Laravel, MVC, SSE |
-| **Database** | MongoDB, MongoDB Atlas, Mongoose, Aggregation & Indexing |
-| **Auth & Security** | JWT & Refresh Rotation, HttpOnly Cookies, RBAC, bcrypt, Zod, Helmet, CORS, Rate Limiting |
-| **Languages** | JavaScript (ES6+), HTML5, CSS3, Python, PHP, C / C++, React Native |
-| **Testing & DevOps** | Jest, Supertest, Git & GitHub, GitHub Actions, Linux VPS, SSH, Nginx, PM2, Razorpay |
+| **Languages** | JavaScript (ES6+), TypeScript, Python, PHP, C, C++, HTML5, CSS3, Bash / Shell |
+| **Frontend & UI** | React 19, Next.js 16, Vite, Tailwind CSS v4, Redux Toolkit, TanStack Query, Zustand, shadcn/ui, Radix UI, Inertia.js, Leaflet, Framer Motion, React Native |
+| **Backend & APIs** | Node.js, Express.js, NestJS, Django REST Framework, FastAPI, Laravel, Socket.IO, SSE, REST APIs, MVC |
+| **Databases & Media** | MongoDB, MongoDB Atlas, Mongoose, MySQL, SQLite, Aggregation Pipelines, Indexing, ImageKit |
+| **Auth & Security** | JWT & Refresh Rotation, HttpOnly Cookies, RBAC, bcrypt, Zod, Helmet, CORS, Rate Limiting, Razorpay Webhooks |
+| **Cloud, DevOps & Testing** | Docker, Docker Compose, AWS (Floci), Linux VPS, SSH, Nginx, PM2, GitHub Actions CI/CD, Vercel, Hostinger, Jest, Supertest, Vitest, Pytest, PHPUnit |
+| **AI, Desktop & Tooling** | Electron, Playwright, ONNX (`u2netp`), Chrome Extensions (MV3), `clix-cli`, WebXR, ESLint, Oxlint, Prettier, Laravel Pint |
 
 ---
 
