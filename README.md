@@ -9,8 +9,8 @@ Based in Araria, Bihar, India.
 
 [![Live Site](https://img.shields.io/badge/Live-danishdev.in-1E2452?style=for-the-badge&logo=googlechrome&logoColor=white)](https://danishdev.in/)
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Projects](https://img.shields.io/badge/Live%20Projects-21-1E6B45?style=for-the-badge)](https://danishdev.in/projects/all)
+[![Vite](https://img.shields.io/badge/Vite-7.3.8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Projects](https://img.shields.io/badge/Projects-38%20(%2031%20Live%20)-1E6B45?style=for-the-badge)](https://danishdev.in/projects/all)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-md--sonu-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/md-sonu/)
 
 </div>
@@ -19,17 +19,17 @@ Based in Araria, Bihar, India.
 
 ## ✨ Highlights
 
-- **21 Live Projects** organized across **4 categories** — Company, Client, Web App & Products, and Practice.
+- **38 Projects (31 Unique Live Sites)** organized across **5 categories** — Company (7), Client (7), Web App & Products (12), Tools, AI & Systems (6), and Practice (6).
 - **Dedicated Archive Page (`/projects/all`)** with category filters, live counts, and instant search by project name or stack.
 - **Clean History API Routing** (`/`, `/projects/all`, `/projects/all/<Category>`, `/project/<id>`) with Hostinger Apache/LiteSpeed SPA fallback (`.htaccess`).
 - **Interactive Project Details Modal** with shareable direct URLs, framed hero previews matching the card design, live links, and source links.
 - **Custom Theme Controller** supporting light/dark modes and live accent palettes.
 - **Resume & CV Preview** with direct PDF download (`Md_Sonu_Resume.pdf`, `Md_Sonu_CV.pdf`).
-- **Optimized Visuals** — all 21 project hero screenshots compressed to crisp `1200×632` `.webp` assets.
+- **Optimized Visuals** — all 31 project hero screenshots compressed to crisp `1200×632` `.webp` assets.
 
 ---
 
-## 🚀 All 21 Live Projects
+## 🚀 All 38 Projects
 
 ### 01 / Company Projects (7)
 *Production SaaS products, platforms, and portals shipped under **CRMS TECH** and its subdomains.*
@@ -88,8 +88,8 @@ Based in Araria, Bihar, India.
   </tr>
 </table>
 
-### 02 / Client Projects (6)
-*Custom websites and web applications built for real businesses, clinics, and educational institutions.*
+### 02 / Client Projects (7)
+*Custom websites and web applications built for real businesses, clinics, hostels, and educational institutions.*
 
 <table>
   <tr>
@@ -114,30 +114,39 @@ Based in Araria, Bihar, India.
       <sub><code>React</code> <code>Tailwind CSS</code> <code>Responsive UI</code></sub>
     </td>
     <td width="50%" valign="top">
+      <a href="https://rakshahostel.com/"><img src="./public/projectImg/rakshahostel.webp" alt="Raksha Hostels" width="100%" /></a><br/>
+      <strong><a href="https://rakshahostel.com/">Raksha Hostels</a></strong><br/>
+      Student hostel &amp; residential platform for Girls &amp; Boys in Greater Noida with visit booking.<br/>
+      <sub><code>React</code> <code>Tailwind CSS</code> <code>Responsive UI</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://caskja.com/"><img src="./public/projectImg/caskja.webp" alt="Sanjay Kumar Jha & Associates" width="100%" /></a><br/>
       <strong><a href="https://caskja.com/">Sanjay Kumar Jha &amp; Associates</a></strong><br/>
       Corporate website for a Chartered Accountancy firm providing audit, taxation, and advisory services.<br/>
       <sub><code>React</code> <code>Tailwind CSS</code> <code>Web App</code></sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://md-sonu07.github.io/dr.md.aashik/"><img src="./public/projectImg/dr-md-aashik.webp" alt="Dr. Md. Aashik Clinic" width="100%" /></a><br/>
       <strong><a href="https://md-sonu07.github.io/dr.md.aashik/">Dr. Md. Aashik Clinic</a></strong> &middot; <a href="https://github.com/md-sonu07/dr.md.aashik">GitHub</a><br/>
       Primary healthcare clinic website featuring services, timings, and emergency contact details.<br/>
       <sub><code>HTML</code> <code>CSS</code> <code>JavaScript</code></sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://md-sonu07.github.io/ar-computer/"><img src="./public/projectImg/ar-computer.webp" alt="Azam Computer" width="100%" /></a><br/>
       <strong><a href="https://md-sonu07.github.io/ar-computer/">Azam Computer</a></strong> &middot; <a href="https://github.com/md-sonu07/ar-computer">GitHub</a><br/>
       Informational client website showcasing services, computer courses, and local contact details.<br/>
       <sub><code>HTML</code> <code>CSS</code> <code>JavaScript</code></sub>
     </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
-### 03 / Web Apps & Products (5)
-*Full-stack applications, hyperlocal platforms, and independent engineering builds.*
+### 03 / Web Apps & Products (12)
+*Full-stack applications, hyperlocal platforms, AI tools, and independent engineering builds.*
 
 <table>
   <tr>
@@ -175,12 +184,70 @@ Based in Araria, Bihar, India.
       Curated tech news and developer intelligence hub covering React, JS, AI, tutorials, and cloud.<br/>
       <sub><code>React</code> <code>Tailwind CSS</code> <code>Vercel</code></sub>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://ledgero-dusky.vercel.app/"><img src="./public/projectImg/ledgero.webp" alt="Ledgero" width="100%" /></a><br/>
+      <strong><a href="https://ledgero-dusky.vercel.app/">Ledgero</a></strong> &middot; <a href="https://github.com/md-sonu07/Ledgero">GitHub</a><br/>
+      Business management and GST billing platform with catalogs, purchase bills, and e-invoicing.<br/>
+      <sub><code>React</code> <code>Django</code> <code>Redux Toolkit</code> <code>Tailwind CSS</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://laboursathi.vercel.app/"><img src="./public/projectImg/laboursathi.webp" alt="LabourSathi" width="100%" /></a><br/>
+      <strong><a href="https://laboursathi.vercel.app/">LabourSathi</a></strong> &middot; <a href="https://github.com/md-sonu07/LabourSathi">GitHub</a><br/>
+      Workforce and construction-site management platform for attendance, advances, and payroll.<br/>
+      <sub><code>React</code> <code>Zustand</code> <code>Tailwind CSS</code> <code>Vite</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://cafe-snapp.vercel.app/"><img src="./public/projectImg/cafesnap.webp" alt="CafeSnap" width="100%" /></a><br/>
+      <strong><a href="https://cafe-snapp.vercel.app/">CafeSnap</a></strong> &middot; <a href="https://github.com/md-sonu07/CafeSnap">GitHub</a><br/>
+      AI-powered cyber café photo &amp; document suite with ONNX background removal and print sheets.<br/>
+      <sub><code>React</code> <code>Python</code> <code>ONNX</code> <code>Vite</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://careersync-omega.vercel.app/"><img src="./public/projectImg/careersync.webp" alt="CareerSync" width="100%" /></a><br/>
+      <strong><a href="https://careersync-omega.vercel.app/">CareerSync</a></strong> &middot; <a href="https://github.com/md-sonu07/careersync">GitHub</a><br/>
+      AI skill gap analysis, learning roadmaps, assessments, and internship matching platform.<br/>
+      <sub><code>React</code> <code>Django</code> <code>Redux Toolkit</code> <code>Tailwind CSS</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://clix-website.vercel.app/"><img src="./public/projectImg/clix.webp" alt="ClixCLI" width="100%" /></a><br/>
+      <strong><a href="https://clix-website.vercel.app/">ClixCLI</a></strong> &middot; <a href="https://github.com/md-sonu07/clix">GitHub</a><br/>
+      Official website and docs for ClixCLI — scaffold production backend systems in seconds.<br/>
+      <sub><code>Next.js</code> <code>TypeScript</code> <code>Tailwind CSS</code> <code>CLI</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://qserve.vercel.app/"><img src="./public/projectImg/qserve.webp" alt="QServe" width="100%" /></a><br/>
+      <strong><a href="https://qserve.vercel.app/">QServe</a></strong> &middot; <a href="https://github.com/md-sonu07/QServe">GitHub</a><br/>
+      QR-based restaurant menu and ordering platform with real-time Socket.IO updates.<br/>
+      <sub><code>React</code> <code>Socket.IO</code> <code>shadcn/ui</code> <code>Tailwind CSS</code></sub>
+    </td>
+    <td width="50%" valign="top">
+      <strong><a href="https://github.com/md-sonu07/makhanaweb">MakhanaWeb</a></strong> &middot; <a href="https://github.com/md-sonu07/makhanaweb">GitHub</a><br/>
+      Full-stack e-commerce web app built with Laravel, Inertia.js, React, TypeScript, and Tailwind CSS v4.<br/>
+      <sub><code>Laravel</code> <code>Inertia.js</code> <code>React</code> <code>TypeScript</code></sub>
+    </td>
   </tr>
 </table>
 
-### 04 / Practice & Early Builds (3)
-*Early learning projects built while mastering HTML, CSS, JavaScript, and REST APIs.*
+### 04 / Tools, AI & Systems (6)
+*Desktop AI agents, developer SDKs, CLI tools, browser extensions, AR experiments, and C systems.*
+
+| Project | Description | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **Kyro** | Autonomous personal AI desktop agent with voice interaction, browser automation &amp; memory | `Electron` `FastAPI` `TypeScript` `Playwright` | [GitHub](https://github.com/md-sonu07/Kyro) |
+| **BugScope (BugsCopy)** | Developer-friendly bug reporting and debugging SDK for React &amp; Next.js | `TypeScript` `React` `Next.js` `SDK` | [GitHub](https://github.com/md-sonu07/BugsCopy) |
+| **clix-cli** | Node.js CLI tool to scaffold backend routes, models &amp; middleware in seconds | `Node.js` `CLI` `JavaScript` | [Live Site](https://clix-website.vercel.app/) · [GitHub](https://github.com/md-sonu07/clix-cli) |
+| **FileView** | Lightweight Chrome extension for browsing local files &amp; folders | `React` `Vite` `Chrome Extension` | [GitHub](https://github.com/md-sonu07/FileView) |
+| **AirSpace** | Browser-based mixed-reality workspace with floating panels &amp; hand gestures | `JavaScript` `WebXR` `Gestures` | Private |
+| **C Terminal Calculator** | Color-coded scientific terminal calculator with operation history | `C` `CLI` `Terminal` | [GitHub](https://github.com/md-sonu07/C-Calculator-Project) |
+
+### 05 / Practice & Early Builds (6)
+*Early learning projects built while mastering HTML, CSS, JavaScript, React, and REST APIs.*
 
 <table>
   <tr>
@@ -198,6 +265,23 @@ Based in Araria, Bihar, India.
       <a href="https://md-sonu07.github.io/PMO/"><img src="./public/projectImg/pmo.webp" alt="PMO App" width="100%" /></a><br/>
       <strong><a href="https://md-sonu07.github.io/PMO/">PMO — Theory &amp; MCQ</a></strong> &middot; <a href="https://github.com/md-sonu07/PMO">GitHub</a><br/>
       Principles of Management notes paired with interactive MCQs.
+    </td>
+  </tr>
+  <tr>
+    <td width="33.3%" valign="top">
+      <a href="https://movie-explorer-blue.vercel.app/"><img src="./public/projectImg/movie-explorer.webp" alt="Movie Explorer" width="100%" /></a><br/>
+      <strong><a href="https://movie-explorer-blue.vercel.app/">Movie Explorer</a></strong> &middot; <a href="https://github.com/md-sonu07/react-learning-repo">GitHub</a><br/>
+      React movie/TV browser with ratings, search, and watchlist.
+    </td>
+    <td width="33.3%" valign="top">
+      <a href="https://md-sonu07.github.io/portfolio/"><img src="./public/projectImg/old-portfolio.webp" alt="Portfolio v1" width="100%" /></a><br/>
+      <strong><a href="https://md-sonu07.github.io/portfolio/">Portfolio v1</a></strong> &middot; <a href="https://github.com/md-sonu07/portfolio">GitHub</a><br/>
+      Earlier personal portfolio built with HTML, CSS &amp; JavaScript.
+    </td>
+    <td width="33.3%" valign="top">
+      <a href="https://md-sonu07.github.io/Profile-card/"><img src="./public/projectImg/profile-card.webp" alt="Profile Card" width="100%" /></a><br/>
+      <strong><a href="https://md-sonu07.github.io/Profile-card/">Profile Card</a></strong> &middot; <a href="https://github.com/md-sonu07/Profile-card">GitHub</a><br/>
+      Glassmorphic digital profile card built with HTML &amp; CSS.
     </td>
   </tr>
 </table>
@@ -236,34 +320,6 @@ npm run preview
 ### Hostinger Deployment
 1. Run `npm run build`.
 2. Upload the contents of `dist/` (including the hidden `.htaccess` file for `/projects/all` and `/project/<id>` SPA routing) into your Hostinger `public_html/` directory.
-
----
-
-## 📁 Project Structure
-
-```text
-├── public/
-│   ├── .htaccess          # Hostinger SPA rewrite rules
-│   ├── docs/              # Resume & CV PDFs
-│   ├── projectImg/        # 21 optimized 1200×632 .webp hero screenshots
-│   ├── og_img.jpg         # Open Graph banner
-│   ├── robots.txt
-│   └── sitemap.xml
-└── src/
-    ├── components/
-    │   ├── common/        # ProjectCard, BrandMark, ThemeController, Toast...
-    │   ├── layout/        # Navbar, Footer
-    │   ├── modals/        # ProjectModal, HireModal, DocumentModal, MobileMenuModal
-    │   └── sections/      # HeroSection, ProjectsSection, ToolkitSection, AboutSection...
-    ├── data/
-    │   └── portfolioData.js
-    ├── hooks/
-    ├── pages/
-    │   ├── Home.jsx
-    │   └── AllProjects.jsx
-    └── styles/
-        └── portfolio.css
-```
 
 ---
 
