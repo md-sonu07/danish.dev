@@ -672,9 +672,9 @@ export const projectsData = [
       "Live frontend deployed on Vercel at qserve.vercel.app.",
     ],
     stack: ["React", "Socket.IO", "shadcn/ui", "Tailwind CSS"],
-    image: "/projectImg/qserve.webp",
-    imageAlt: "QServe QR restaurant menu hero screenshot",
-    demoUrl: "https://qserve.vercel.app/",
+    image: "/projectImg/qserve.webp?v=2",
+    imageAlt: "QServe Spice Garden QR restaurant menu screenshot",
+    demoUrl: "https://qserve.vercel.app/menu",
     githubUrl: "https://github.com/md-sonu07/QServe",
   },
   {
