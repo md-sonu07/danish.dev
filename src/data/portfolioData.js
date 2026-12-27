@@ -9,7 +9,7 @@ export const profileData = {
   phoneHref: "tel:+919142387621",
   location: "Araria, Bihar, India",
   shortLocation: "Bihar, India",
-  availability: "Available for internships & full-stack roles",
+  availability: "Available for internships, jobs & full-stack roles",
   heroStatus: "Open to work",
   degree: "BCA · VVIT",
   primaryStack: "MERN · Next.js",
