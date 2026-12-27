@@ -7,7 +7,7 @@
 
   <!-- Primary On-Page SEO -->
   <meta name="description" content="Official portfolio of Md Sonu (also known as Danish Farhan) — Software Engineer and Full-Stack Developer specializing in MERN, React 19, Next.js 16, TypeScript, NestJS, Node.js, MongoDB, Django, Docker &amp; AWS. Based in Araria, Bihar, India. Explore live web apps and hire for internships, jobs, full-stack roles, or freelance projects." />
-  <meta name="keywords" content="Md Sonu, Danish Farhan, Danish, Md Sonu Software Engineer, Danish Farhan Software Engineer, Md Sonu Developer, Danish Farhan Developer, Md Sonu Portfolio, Danish Farhan Portfolio, Danish.dev, danishdev.in, md sonu 07, Software Engineer, Software Engineer India, Software Engineer Bihar, Software Engineer Araria, Software Developer, Software Engineering Intern, Full-Stack Software Engineer, Full Stack Developer India, MERN Stack Developer, Web Developer India, Web Developer Bihar, Frontend Developer, Backend Developer, React 19 Developer, Next.js 16 Developer, Node.js Developer, Express.js Developer, MongoDB Developer, Django REST Developer, JavaScript Developer, Freelance Software Engineer, Freelance Web Developer India" />
+  <meta name="keywords" content="Md Sonu, Danish Farhan, Danish, Md Sonu Software Engineer, Danish Farhan Software Engineer, Md Sonu Developer, Danish Farhan Developer, Md Sonu Portfolio, Danish Farhan Portfolio, Danish.dev, danishdev.in, md sonu 07, Software Engineer, Software Engineer India, Software Engineer Bihar, Software Engineer Araria, Software Developer, Software Engineering Intern, Full-Stack Software Engineer, Full Stack Developer India, MERN Stack Developer, TypeScript Developer, NestJS Developer, React 19 Developer, Next.js 16 Developer, Node.js Developer, Express.js Developer, MongoDB Developer, Django REST Developer, Docker, AWS, Freelance Software Engineer, Freelance Web Developer India" />
   <meta name="author" content="Danish Farhan (Md Sonu)" />
   <meta name="creator" content="Danish Farhan" />
   <meta name="publisher" content="Danish.dev" />
@@ -109,7 +109,7 @@
             "@type": "Occupation",
             "name": "Software Engineer",
             "alternateName": ["Full-Stack Web Developer", "MERN Stack Developer", "Software Developer"],
-            "skills": "Software Engineering, Full-Stack Web Development, React 19, Next.js 16, Node.js, Express.js, MongoDB, Django REST, Tailwind CSS, JWT, RBAC, Razorpay, GitHub Actions, Nginx, PM2"
+            "skills": "Software Engineering, Full-Stack Web Development, React 19, Next.js 16, TypeScript, Node.js, Express.js, NestJS, MongoDB, Django REST, FastAPI, Tailwind CSS, JWT, RBAC, Razorpay, Docker, AWS, GitHub Actions, Nginx, PM2, Jest, Supertest, Vitest"
           },
           "contactPoint": {
             "@type": "ContactPoint",
@@ -137,22 +137,39 @@
           "knowsAbout": [
             "React 19",
             "Next.js 16",
+            "TypeScript",
             "Node.js",
             "Express.js",
+            "NestJS",
             "MongoDB",
             "Mongoose",
+            "MySQL",
+            "SQLite",
             "Django REST Framework",
+            "FastAPI",
             "Laravel",
+            "Socket.IO",
             "Tailwind CSS",
             "Redux Toolkit",
             "TanStack Query",
+            "Zustand",
             "JavaScript (ES6+)",
+            "Python",
+            "PHP",
             "JWT Authentication",
             "Refresh Token Rotation",
             "RBAC",
             "Zod Validation",
             "Razorpay Integration",
+            "Docker",
+            "Docker Compose",
+            "AWS",
+            "Electron",
+            "Playwright",
+            "ONNX",
             "Jest & Supertest",
+            "Vitest",
+            "Pytest",
             "GitHub Actions CI/CD",
             "Linux VPS",
             "Nginx",
@@ -170,7 +187,7 @@
           "url": "https://danishdev.in/",
           "name": "Danish.dev — Md Sonu (Danish Farhan) | Software Engineer",
           "alternateName": "Danish.dev",
-          "description": "Official portfolio of Md Sonu (Danish Farhan), Software Engineer and Full-Stack MERN, Next.js & Django Developer from Bihar, India.",
+          "description": "Official portfolio of Md Sonu (Danish Farhan), Software Engineer and Full-Stack MERN, Next.js, TypeScript, NestJS, Django & Docker Developer from Bihar, India.",
           "publisher": { "@id": "https://danishdev.in/#person" },
           "inLanguage": "en-IN"
         },
@@ -182,7 +199,7 @@
           "isPartOf": { "@id": "https://danishdev.in/#website" },
           "mainEntity": { "@id": "https://danishdev.in/#person" },
           "dateCreated": "2025-01-01",
-          "dateModified": "2026-12-26",
+          "dateModified": "2026-12-28",
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": ["h1.hero-title", ".hero-sub", ".about-bio"]
@@ -197,6 +214,12 @@
               "position": 1,
               "name": "Home",
               "item": "https://danishdev.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "All Projects",
+              "item": "https://danishdev.in/projects/all"
             }
           ]
         },
@@ -214,7 +237,7 @@
                 "name": "CRMSTECH",
                 "url": "https://crmstech.com/",
                 "image": "https://danishdev.in/projectImg/crmstech.webp",
-                "description": "Full-stack CRM platform to manage clients, track leads, and organize follow-ups in one clean workflow.",
+                "description": "Official platform for CRMS TECH showcasing custom web, mobile, CRM/ERP & AI software services and certified internships.",
                 "applicationCategory": "BusinessApplication",
                 "operatingSystem": "Web",
                 "creator": { "@id": "https://danishdev.in/#person" }
@@ -226,9 +249,9 @@
               "item": {
                 "@type": "WebApplication",
                 "name": "Prayogshala",
-                "url": "https://prayogshala.cc/",
+                "url": "https://www.prayogshala.cc/",
                 "image": "https://danishdev.in/projectImg/prayogshala.webp",
-                "description": "Practical learning and lab platform designed to support focused, hands-on education.",
+                "description": "STEM education platform for science kits, robotics, drones, 3D printing projects, courses, and school lab setups.",
                 "applicationCategory": "EducationalApplication",
                 "operatingSystem": "Web",
                 "creator": { "@id": "https://danishdev.in/#person" }
@@ -252,11 +275,13 @@
               "@type": "ListItem",
               "position": 4,
               "item": {
-                "@type": "SoftwareSourceCode",
+                "@type": "WebApplication",
                 "name": "SkoolNet",
-                "codeRepository": "https://github.com/md-sonu07/skoolnet",
-                "programmingLanguage": ["JavaScript", "Python"],
-                "description": "School management platform with admin dashboard, notifications, pricing plans, and analytics.",
+                "url": "https://skoolnet-g481-olive.vercel.app/",
+                "image": "https://danishdev.in/projectImg/skoolnet.webp",
+                "description": "Multi-tenant school management platform with admin dashboard, notifications, pricing plans, and analytics.",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Web",
                 "creator": { "@id": "https://danishdev.in/#person" }
               }
             },
@@ -264,11 +289,13 @@
               "@type": "ListItem",
               "position": 5,
               "item": {
-                "@type": "SoftwareSourceCode",
+                "@type": "WebApplication",
                 "name": "MomScrunch",
-                "codeRepository": "https://github.com/md-sonu07/momscrunch",
-                "programmingLanguage": ["JavaScript", "Python"],
+                "url": "https://momscrunch.vercel.app/",
+                "image": "https://danishdev.in/projectImg/momscrunch.webp",
                 "description": "E-commerce storefront for traditional Bihari thekua and achar with an interactive Leaflet store locator.",
+                "applicationCategory": "ShoppingApplication",
+                "operatingSystem": "Web",
                 "creator": { "@id": "https://danishdev.in/#person" }
               }
             }
@@ -283,7 +310,7 @@
               "name": "Who is Md Sonu (Danish Farhan)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Md Sonu, also known as Danish Farhan, is a full-stack MERN, Next.js 16, and Django developer and BCA student at Vidya Vihar Institute of Technology (VVIT), based in Araria, Bihar, India."
+                "text": "Md Sonu, also known as Danish Farhan, is a full-stack MERN, Next.js 16, TypeScript, NestJS, and Django developer and BCA student at Vidya Vihar Institute of Technology (VVIT), based in Araria, Bihar, India."
               }
             },
             {
@@ -291,7 +318,7 @@
               "name": "What technologies does Danish Farhan specialize in?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "React 19, Next.js 16, Node.js, Express.js, MongoDB, Mongoose, Django REST, Laravel, Tailwind CSS, Redux Toolkit, TanStack Query, JWT authentication with refresh rotation, HttpOnly cookies, RBAC, Zod validation, Razorpay webhooks, Jest, Supertest, GitHub Actions, Linux VPS, Nginx, and PM2."
+                "text": "React 19, Next.js 16, TypeScript, Node.js, Express.js, NestJS, MongoDB, Mongoose, MySQL, SQLite, Django REST, FastAPI, Laravel, Socket.IO, Tailwind CSS, Redux Toolkit, TanStack Query, Zustand, JWT authentication with refresh rotation, HttpOnly cookies, RBAC, Zod validation, Razorpay webhooks, Docker, Docker Compose, AWS, Electron, Playwright, Jest, Supertest, Vitest, Pytest, GitHub Actions, Linux VPS, Nginx, and PM2."
               }
             },
             {
@@ -299,7 +326,7 @@
               "name": "What live web applications has Danish Farhan built?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "He has built and shipped CRMSTECH (crmstech.com), Prayogshala (prayogshala.cc), and Zoya Education Center & Trust (zoyaeducation.com), along with SkoolNet (school management platform) and MomScrunch (e-commerce storefront with Leaflet store locator)."
+                "text": "He has built and shipped CRMSTECH (crmstech.com), Prayogshala (prayogshala.cc), CRMS School, CRMS Studio, CRMS View, Digital Mitra CRM, Zoya Education Center & Trust (zoyaeducation.com), SkoolNet, WasteChakra, QServe, CareerSync, CafeSnap, Ledgero, and MomScrunch."
               }
             },
             {
@@ -307,7 +334,7 @@
               "name": "Is Danish Farhan open to internships, jobs, or freelance projects?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Md Sonu (Danish Farhan) is open to software engineering internships, junior full-stack developer roles, and freelance web application projects."
+                "text": "Yes. Md Sonu (Danish Farhan) is open to software engineering internships, jobs, full-stack developer roles, and freelance web application projects."
               }
             },
             {
@@ -329,7 +356,7 @@
   <noscript>
     <main style="max-width:760px;margin:2rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.65;color:#1E2452">
       <h1>Hi, I&rsquo;m Md Sonu — also known as Danish Farhan.</h1>
-      <p>Software Engineer and Full-Stack Developer (MERN, Next.js 16 &amp; Django) and BCA student at Vidya Vihar Institute of Technology (VVIT), based in Araria, Bihar, India. Available for software engineering internships, full-stack developer roles, and freelance projects.</p>
+      <p>Software Engineer and Full-Stack Developer (MERN, Next.js 16, TypeScript, NestJS, Django, Docker &amp; AWS) and BCA student at Vidya Vihar Institute of Technology (VVIT), based in Araria, Bihar, India. Available for internships, jobs, full-stack developer roles, and freelance projects.</p>
 
       <h2>Featured Projects</h2>
       <ul>

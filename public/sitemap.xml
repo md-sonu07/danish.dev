@@ -3,13 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://danishdev.in/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://danishdev.in/portfolio_img.jpeg</image:loc>
-      <image:title>Md Sonu (Danish Farhan) — Full-Stack Developer</image:title>
-      <image:caption>Portrait of Md Sonu (Danish Farhan), Full-Stack MERN &amp; Next.js Developer</image:caption>
+      <image:title>Md Sonu (Danish Farhan) — Full-Stack Software Engineer</image:title>
+      <image:caption>Portrait of Md Sonu (Danish Farhan), Full-Stack MERN, Next.js, NestJS &amp; Django Developer</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://danishdev.in/og_img.jpg</image:loc>
@@ -18,18 +18,64 @@
     </image:image>
     <image:image>
       <image:loc>https://danishdev.in/projectImg/crmstech.webp</image:loc>
-      <image:title>CRMSTECH — Full-Stack CRM Platform</image:title>
-      <image:caption>CRMSTECH web application interface built with Next.js, React, Node.js, and MongoDB</image:caption>
+      <image:title>CRMSTECH — Official Company Platform</image:title>
+      <image:caption>CRMSTECH web platform built with Next.js, React, Node.js, and MongoDB</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://danishdev.in/projectImg/prayogshala.webp</image:loc>
-      <image:title>Prayogshala — Practical Learning Platform</image:title>
-      <image:caption>Prayogshala educational lab platform screenshot</image:caption>
+      <image:title>Prayogshala — STEM Learning &amp; E-Commerce Platform</image:title>
+      <image:caption>Prayogshala STEM education and robotics lab platform screenshot</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://danishdev.in/projectImg/zect.webp</image:loc>
       <image:title>Zoya Education Center &amp; Trust Portal</image:title>
       <image:caption>Zoya Education Center &amp; Trust jobs, results, and admit cards portal screenshot</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://danishdev.in/projects/all</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/school-crmstech.webp</image:loc>
+      <image:title>CRMS School — School Management ERP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/studio-crmstech.webp</image:loc>
+      <image:title>CRMS Studio — Multi-Vertical SaaS OS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/skoolnet.webp</image:loc>
+      <image:title>SkoolNet — Multi-Tenant School &amp; Coaching ERP</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/waste-chakra.webp</image:loc>
+      <image:title>WasteChakra — AI Circular Waste-Management Platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/qserve.webp</image:loc>
+      <image:title>QServe — Real-Time QR Restaurant Ordering</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/momscrunch.webp</image:loc>
+      <image:title>MomScrunch — Traditional Food Storefront</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/cafesnap.webp</image:loc>
+      <image:title>CafeSnap — AI Photo &amp; Document Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/careersync.webp</image:loc>
+      <image:title>CareerSync — AI Career &amp; Placement Platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/ledgero.webp</image:loc>
+      <image:title>Ledgero — GST Billing &amp; Business Management</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://danishdev.in/projectImg/clix.webp</image:loc>
+      <image:title>ClixCLI — Backend Scaffolding Tool Docs</image:title>
     </image:image>
   </url>
 </urlset>
