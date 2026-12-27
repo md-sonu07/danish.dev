@@ -71,6 +71,21 @@ export default function Home() {
       if (proj) {
         window.history.replaceState(null, "", `/project/${proj.id}`);
       }
+    } else if (
+      /^\/projects\/all/i.test(window.location.pathname) &&
+      /^#(resume|projects|toolkit|about|contact|top)$/i.test(window.location.hash)
+    ) {
+      const sectionHash = window.location.hash;
+      previousPathRef.current = "/";
+      setAllProjectsState({ open: false, category: "All" });
+      window.history.replaceState(null, "", sectionHash === "#top" ? "/" : `/${sectionHash}`);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const target = sectionHash !== "#top" ? document.querySelector(sectionHash) : null;
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
     }
 
     const syncFromLocation = () => {
@@ -147,9 +162,11 @@ export default function Home() {
       setAllProjectsState({ open: false, category: "All" });
       window.history.pushState(null, "", href && href !== "#top" ? `/${href}` : "/");
       requestAnimationFrame(() => {
-        const target = href && href !== "#top" ? document.querySelector(href) : null;
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-        else window.scrollTo({ top: 0, behavior: "smooth" });
+        requestAnimationFrame(() => {
+          const target = href && href !== "#top" ? document.querySelector(href) : null;
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       });
     },
     [allProjectsState.open]
@@ -231,7 +248,12 @@ export default function Home() {
         )}
       </main>
 
-      <Footer onOpenHire={() => setHireOpen(true)} onCopyEmail={copyEmail} />
+      <Footer
+        onOpenHire={() => setHireOpen(true)}
+        onCopyEmail={copyEmail}
+        isArchiveOpen={allProjectsState.open}
+        onNavigateHome={navigateHomeFromArchive}
+      />
 
       <DocumentModal
         doc={selectedDoc}
@@ -252,6 +274,8 @@ export default function Home() {
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         onOpenHire={() => setHireOpen(true)}
+        isArchiveOpen={allProjectsState.open}
+        onNavigateHome={navigateHomeFromArchive}
       />
 
       <ThemeController ui={ui} setUi={setUi} colors={colors} onReset={resetTheme} />

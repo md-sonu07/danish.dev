@@ -1,7 +1,18 @@
 import { profileData } from "../../data/portfolioData";
 import BrandMark from "../common/BrandMark";
 
-export default function Footer({ onOpenHire, onCopyEmail }) {
+export default function Footer({
+  onOpenHire,
+  onCopyEmail,
+  isArchiveOpen = false,
+  onNavigateHome,
+}) {
+  const handleFooterNav = (e, href) => {
+    if (isArchiveOpen && onNavigateHome) {
+      e.preventDefault();
+      onNavigateHome(href);
+    }
+  };
   return (
     <footer id="contact" className="matte-navy footer-band">
       <div className="container">
@@ -41,10 +52,30 @@ export default function Footer({ onOpenHire, onCopyEmail }) {
         <div className="footer-bottom">
           <span>&copy; 2026 {profileData.name}</span>
           <nav className="footer-links" aria-label="Footer">
-            <a href="#projects">Projects</a>
-            <a href="#toolkit">Toolkit</a>
-            <a href="#about">About</a>
-            <a href="#top">Top &uarr;</a>
+            <a
+              href={isArchiveOpen ? "/#projects" : "#projects"}
+              onClick={(e) => handleFooterNav(e, "#projects")}
+            >
+              Projects
+            </a>
+            <a
+              href={isArchiveOpen ? "/#toolkit" : "#toolkit"}
+              onClick={(e) => handleFooterNav(e, "#toolkit")}
+            >
+              Toolkit
+            </a>
+            <a
+              href={isArchiveOpen ? "/#about" : "#about"}
+              onClick={(e) => handleFooterNav(e, "#about")}
+            >
+              About
+            </a>
+            <a
+              href={isArchiveOpen ? "/" : "#top"}
+              onClick={(e) => handleFooterNav(e, "#top")}
+            >
+              Top &uarr;
+            </a>
           </nav>
         </div>
       </div>

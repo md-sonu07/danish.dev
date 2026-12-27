@@ -11,11 +11,25 @@ const MOBILE_NAV_ITEMS = [
   { href: "#contact", num: "04", label: "Contact", accent: "" },
 ];
 
-export default function MobileMenuModal({ isOpen, onClose, onOpenHire }) {
+export default function MobileMenuModal({
+  isOpen,
+  onClose,
+  onOpenHire,
+  isArchiveOpen = false,
+  onNavigateHome,
+}) {
   const dialogRef = useRef(null);
   useDialogController(dialogRef, isOpen, onClose);
 
-  const handleNavClick = () => onClose();
+  const handleNavClick = (e, href) => {
+    if (isArchiveOpen && onNavigateHome) {
+      e.preventDefault();
+      onClose();
+      onNavigateHome(href);
+      return;
+    }
+    onClose();
+  };
 
   return (
     <dialog
@@ -54,7 +68,11 @@ export default function MobileMenuModal({ isOpen, onClose, onOpenHire }) {
 
         <nav className="mdrawer-nav" aria-label="Mobile">
           {MOBILE_NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} onClick={handleNavClick}>
+            <a
+              key={item.href}
+              href={isArchiveOpen ? `/${item.href}` : item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
+            >
               <span className="mdrawer-num">{item.num}</span>
               <span className="mdrawer-label">
                 {item.label}
