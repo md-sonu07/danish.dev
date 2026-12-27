@@ -1,6 +1,7 @@
 import { profileData } from "../../data/portfolioData";
 import { useTypingEffect } from "../../hooks/useTypingEffect";
 import ResumeSection from "./ResumeSection";
+import RibbonIcon from "../common/RibbonIcon";
 
 export default function HeroSection({ onOpenHire, onPreviewDoc }) {
   const typedText = useTypingEffect(profileData.typingPhrases);
@@ -101,7 +102,10 @@ export default function HeroSection({ onOpenHire, onPreviewDoc }) {
         <div className="ribbon-track">
           {[...profileData.ribbonItems, ...profileData.ribbonItems].map((item, idx) => (
             <span key={`${item}-${idx}`} className="ribbon-item">
-              <span>{item}</span>
+              <span className="ribbon-label">
+                <RibbonIcon name={item} />
+                <span>{item}</span>
+              </span>
               <span className="ribbon-dot">✦</span>
             </span>
           ))}

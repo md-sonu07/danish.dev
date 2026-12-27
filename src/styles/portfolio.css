@@ -1553,6 +1553,20 @@ dialog.doc-dialog {
   white-space: nowrap;
 }
 
+.ribbon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ribbon-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--lav-on-navy);
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
 .ribbon-track>span {
   flex-shrink: 0;
   white-space: nowrap;
@@ -1584,11 +1598,16 @@ dialog.doc-dialog {
   .ribbon-item {
     gap: 2.1rem;
   }
+
+  .ribbon-icon {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .ribbon-track {
-    animation: ribbon-move 42s linear infinite;
+    animation: ribbon-move 56s linear infinite;
   }
 
   .ribbon:hover .ribbon-track {
