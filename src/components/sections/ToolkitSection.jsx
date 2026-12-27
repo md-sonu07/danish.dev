@@ -100,9 +100,9 @@ function ToolkitEcosystemBar({ data }) {
         </div>
         <span className="tk-num">{data.num}</span>
       </div>
-      <ul className="tk-chip-list">
+      <ul className="tk-list tk-wide-list">
         {data.items.map(([name, role]) => (
-          <li className="tk-chip" key={name}>
+          <li className="tk-row" key={name}>
             <strong>{name}</strong>
             <span>{role}</span>
           </li>
