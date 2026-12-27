@@ -101,7 +101,7 @@ export default function AllProjects({
           </h1>
           <p className="all-projects-lead">
             Every shipped build organized by category — CRMS TECH company products,
-            client websites, full-stack web apps, and early practice work.
+            client websites, full-stack web apps, AI/developer tools, and early practice work.
           </p>
         </header>
 
